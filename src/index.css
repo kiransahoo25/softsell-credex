@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: #0E7C66; color: #fff; }
+:focus-visible { outline: 3px solid #F2B33D; outline-offset: 2px; border-radius: 6px; }
+
+@keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.animate-floaty { animation: floaty 5s ease-in-out infinite; }
+@keyframes rise { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+.animate-rise { animation: rise .7s ease both; }
+.animate-rise-1 { animation: rise .7s .08s ease both; }
+.animate-rise-2 { animation: rise .7s .16s ease both; }
+.animate-rise-3 { animation: rise .7s .24s ease both; }
+
+.reveal { opacity:0; transform:translateY(22px); transition:opacity .65s ease, transform .65s ease; }
+.reveal.is-visible { opacity:1; transform:none; }
+
+@keyframes pop { 0%{transform:scale(1.05)} 100%{transform:scale(1)} }
+.animate-pop { animation:pop .25s ease; display:inline-block; }
+@keyframes check-in { from{transform:scale(.6);opacity:0} to{transform:scale(1);opacity:1} }
+.animate-check { animation:check-in .45s cubic-bezier(.2,1.4,.4,1) both; }
+
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.animate-marquee { animation:marquee 30s linear infinite; }
+.marquee-mask { -webkit-mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent); mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent); }
+
+input[type='range'] { height:6px; border-radius:999px; cursor:pointer; }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance:none; width:22px;height:22px;border-radius:50%;background:#0E7C66;border:3px solid #fff;box-shadow:0 2px 8px rgb(11 18 32/.25); }
+input[type='range']::-moz-range-thumb { width:16px;height:16px;border-radius:50%;background:#0E7C66;border:3px solid #fff;box-shadow:0 2px 8px rgb(11 18 32/.25); }
+
+@media (hover:hover){ .card-lift{transition:transform .25s ease,box-shadow .25s ease} .card-lift:hover{transform:translateY(-4px);box-shadow:0 16px 32px -16px rgb(11 18 32/.25)} }
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .animate-floaty,.animate-rise,.animate-rise-1,.animate-rise-2,.animate-rise-3,.animate-pop,.animate-check,.animate-marquee{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .card-lift{transition:none}
+}
